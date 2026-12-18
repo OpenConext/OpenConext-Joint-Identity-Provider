@@ -80,7 +80,7 @@ final class AttributesTest extends WebTestCase
 
         self::assertSame(200, $status);
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
-        self::assertSame(['attributes' => [
+        self::assertSame(['msg' => 'authorized', 'attributes' => [
             self::PREFIX . 'login' => ['verified'],
             self::PREFIX . 'dezi-nummer' => ['900000001'],
             self::PREFIX . 'abonnee-nummer' => ['90000001'],
@@ -182,7 +182,7 @@ final class AttributesTest extends WebTestCase
         $id = $this->start([]);
         $this->client->request('GET', self::JIP . '/interrupt?nonce=' . $id);
 
-        self::assertSame([200, ['attributes' => [self::PREFIX . 'login' => ['skipped']]]], $this->deliver($id));
+        self::assertSame([200, ['msg' => 'authorized', 'attributes' => [self::PREFIX . 'login' => ['skipped']]]], $this->deliver($id));
         self::assertSame([404, ['error' => 'not_found']], $this->deliver($id));
         self::assertSame([], $this->provider->requests);
     }

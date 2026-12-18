@@ -322,8 +322,8 @@ EngineBlock's result call (design §12, §13): `{"nonce": …}` in, the attribut
 
   | Status | Body | When |
   | --- | --- | --- |
-  | `200` | `{"attributes": {<login_flag>: ["verified"], <mapped claims>…}}` | a `succeeded` transaction, with the mapped claims the service releases |
-  | `200` | `{"attributes": {<login_flag>: ["skipped"]}}` | a `skipped` transaction; no DEZI attribute |
+  | `200` | `{"msg": "authorized", "attributes": {<login_flag>: ["verified"], <mapped claims>…}}` | a `succeeded` transaction, with the mapped claims the service releases |
+  | `200` | `{"msg": "authorized", "attributes": {<login_flag>: ["skipped"]}}` | a `skipped` transaction; no DEZI attribute |
   | `400` | `{"error":"invalid_request"}` | the body is not JSON |
   | `401` | `{"error":"unauthorized"}` | a missing or wrong `Authorization` header |
   | `403` | `{"error":"forbidden"}` | `pending`, `at_dezi`, `validating` or `failed`; or refused at delivery |

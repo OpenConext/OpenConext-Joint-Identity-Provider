@@ -24,6 +24,8 @@ use Throwable;
 final readonly class AttributesController
 {
     public const string ROUTE = 'jip_sbs_attributes';
+    /** EngineBlock 7.2.5 and later accept an attributes answer only with this msg. */
+    public const string MSG_AUTHORIZED = 'authorized';
 
     public function __construct(
         private ConfigurationLoader $loader,
@@ -65,7 +67,10 @@ final readonly class AttributesController
     private static function answer(DeliveryOutcome $outcome): JsonResponse
     {
         if ($outcome->attributes !== null) {
-            return new JsonResponse(['attributes' => $outcome->attributes], Response::HTTP_OK);
+            return new JsonResponse(
+                ['msg' => self::MSG_AUTHORIZED, 'attributes' => $outcome->attributes],
+                Response::HTTP_OK,
+            );
         }
 
         return self::error($outcome->status === Response::HTTP_NOT_FOUND ? 'not_found' : 'forbidden', $outcome->status);
