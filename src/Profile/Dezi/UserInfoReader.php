@@ -87,10 +87,10 @@ final readonly class UserInfoReader
         $decrypter = new JWEDecrypter(new AlgorithmManager([new RSAOAEP(), new A256CBCHS512()]));
         $kid = $header['kid'] ?? null;
         foreach (self::keysInOrder($client->decryptionKeys, is_string($kid) ? $kid : null) as $keyPair) {
-            $attempt = $jwe;
             try {
                 $jwk = JWKFactory::createFromKey($keyPair->privateKeyPem());
-                $payload = $decrypter->decryptUsingKey($attempt, $jwk, 0) ? $attempt->getPayload() : null;
+                $result = $decrypter->decrypt($jwe, $jwk, 0);
+                $payload = $result->isDecrypted() ? $result->getJwe()->getPayload() : null;
             } catch (Throwable) {
                 $payload = null;
             }
